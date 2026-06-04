@@ -1,0 +1,20 @@
+{
+  "generated": "2026-06-04T09:00:00-04:00",
+  "label": "Variant B — separation-urgency angle",
+  "copy": {
+    "op-email1": "Hi [First Name],\n\nJune 29 is close, and standing up an independent company while two divestitures close in parallel is a lot to carry. The work that doesn't show up on a milestone chart — duplicated processes, split data — is usually what slows a team down.\n\nNorthwind AI Advisory helps industrials design lean operating models for new entities and put AI on the repetitive separation work so people aren't doing it by hand.\n\nWould a short call this week be useful?\n\nBest,\n[Your Name]",
+    "op-li": "[First Name] — with the June 29 spin approaching, we're helping industrials run the separation leaner with AI on the repetitive carve-out work. Would value connecting.",
+    "fin-email1": "Hi [First Name],\n\nReaffirming margin expansion through a separation is impressive — and hard to hold once independent finance and reporting stand up under their own roofs.\n\nNorthwind AI Advisory helps finance teams use AI to cut manual effort in close, reporting, and separation workstreams, so the 2026 plan doesn't ride on the reorg going perfectly.\n\nWorth a brief call to compare notes?\n\nBest,\n[Your Name]",
+    "fin-li": "[First Name] — helping finance leaders hold margin through separations with AI in close and reporting. Timely given Honeywell's June spin. Open to connecting.",
+    "it-email1": "Hi [First Name],\n\nThe connected-software ambition is the right bar — and a separation is precisely when data ownership and platform choices for each new company get locked in.\n\nNorthwind AI Advisory helps digital leaders set those foundations early so AI scales across the new entities instead of restarting in each one.\n\nOpen to a 15-minute exchange on how peers are sequencing this?\n\nBest,\n[Your Name]",
+    "it-li": "[First Name] — we help digital leaders get data and platform decisions right during a separation so AI scales afterward. Honeywell's June spin makes it timely. Would value connecting."
+  },
+  "news": [
+    {
+      "date": "Sample",
+      "title": "Sample refreshed signal (demo)",
+      "desc": "In a live setup this row would come from your news feed. Here it is read from the committed data/playbooks.json file.",
+      "source": "Bundled demo"
+    }
+  ]
+}

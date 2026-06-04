@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LilySuite — Honeywell International (HON)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBF9F5; --card:#FFFFFF;
+    --ink:#1C2733; --ink-soft:#33414F; --muted:#647383; --faint:#8B97A3;
+    --line:#E7E1D6; --line-soft:#F0EBE1;
+    --accent:#1F5F5B; --accent-soft:#E4EFEE;
+    --sample:#A86A1E; --sample-bg:#FBF1DF; --sample-line:#EBD7B4;
+    --good:#2C7A4B; --warn:#B0712A; --bad:#A23B33;
+    --shadow:0 1px 2px rgba(28,39,51,.05), 0 8px 24px rgba(28,39,51,.06);
+    --nav-h:54px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
+  .serif{font-family:"Newsreader",Georgia,serif;}
+  a{color:var(--accent);} a:hover{text-decoration:underline;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  .masthead{padding:30px 0 22px;border-bottom:1px solid var(--line);}
+  .suitemark{display:flex;align-items:center;gap:11px;margin-bottom:18px;}
+  .suitemark .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:"Newsreader",serif;font-size:18px;font-weight:600;flex:none;}
+  .suitemark .wm{font-family:"Newsreader",serif;font-size:19px;font-weight:600;letter-spacing:-.01em;}
+  .suitemark .wm b{color:var(--accent);font-weight:600;}
+  .suitemark .ver{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);
+    border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-left:auto;}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:12px;}
+  .company-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;}
+  h1.company{font-family:"Newsreader",serif;font-weight:500;font-size:36px;line-height:1.08;letter-spacing:-.01em;margin:0;}
+  .ticker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--accent);
+    background:var(--accent-soft);padding:5px 11px;border-radius:6px;letter-spacing:.04em;white-space:nowrap;}
+  .summary{margin:16px 0 0;max-width:790px;color:var(--ink-soft);font-size:15.5px;line-height:1.62;}
+  .offering{margin:14px 0 0;font-size:13px;color:var(--muted);}
+  .offering b{color:var(--ink-soft);font-weight:600;}
+  .updated{display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:18px;font-size:12.5px;color:var(--muted);}
+  .updated .lbl{color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;display:block;margin-bottom:2px;}
+  .updated .val{font-family:"IBM Plex Mono",monospace;color:var(--ink-soft);font-size:13px;}
+
+  .legend-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:11.5px;}
+  .legend-row span{display:inline-flex;align-items:center;gap:7px;color:var(--muted);}
+  .legend-row i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none;}
+
+  .modtabs{display:flex;gap:8px;margin:24px 0 6px;flex-wrap:wrap;}
+  .modtab{flex:1;min-width:240px;text-align:left;cursor:pointer;background:var(--card);
+    border:1px solid var(--line);border-radius:11px;padding:15px 18px;transition:border-color .15s,box-shadow .15s,background .15s;}
+  .modtab:hover{border-color:var(--accent);}
+  .modtab.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), var(--shadow);background:#FCFEFD;}
+  .modtab .mt-name{font-family:"Newsreader",serif;font-size:17px;font-weight:600;color:var(--ink);}
+  .modtab .mt-desc{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  .modtab .mt-step{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);}
+  .modtab .mt-arrow{float:right;color:var(--faint);font-size:13px;}
+  .modtab.active .mt-arrow{color:var(--accent);}
+  .modhint{font-size:12px;color:var(--muted);margin:2px 0 4px;display:flex;align-items:center;gap:7px;}
+  .modhint svg{flex:none;color:var(--accent);}
+
+  .nav{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.93);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1080px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 16px;scrollbar-width:thin;}
+  .nav-inner::-webkit-scrollbar{height:5px;} .nav-inner::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+  .nav a{flex:none;color:var(--muted);font-size:12.5px;font-weight:500;padding:16px 12px 14px;
+    border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;cursor:pointer;text-decoration:none;}
+  .nav a:hover{color:var(--ink);text-decoration:none;}
+  .nav a.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
+  .nav .num{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);margin-right:5px;}
+  .nav a.active .num{color:var(--accent);}
+
+  main{padding:14px 0 80px;}
+  .module{display:none;} .module.active{display:block;}
+
+  section{scroll-margin-top:calc(var(--nav-h) + 14px);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;margin:18px 0;
+    box-shadow:var(--shadow);overflow:hidden;}
+  .sec-head{display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;padding:20px 26px;}
+  .sec-head:hover{background:#FCFBF8;}
+  .sec-num{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);
+    background:var(--accent-soft);width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .sec-title{font-family:"Newsreader",serif;font-weight:500;font-size:21px;margin:0;flex:1;letter-spacing:-.005em;}
+  .tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:20px;white-space:nowrap;flex:none;}
+  .tag.public{color:var(--accent);background:var(--accent-soft);}
+  .tag.sample{color:var(--sample);background:var(--sample-bg);border:1px solid var(--sample-line);}
+  .tag.mixed{color:var(--muted);background:#F1EEE8;}
+  .chev{flex:none;color:var(--faint);transition:transform .2s;margin-left:4px;}
+  section.collapsed .chev{transform:rotate(-90deg);}
+  .sec-body{padding:4px 26px 28px;border-top:1px solid var(--line-soft);}
+  section.collapsed .sec-body{display:none;}
+  .sec-body p{margin:14px 0;color:var(--ink-soft);} .sec-body p:first-child{margin-top:18px;}
+  .lead{font-size:15.5px;}
+
+  h3.sub{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:26px 0 12px;}
+  ul.clean{margin:14px 0;padding:0;list-style:none;}
+  ul.clean li{position:relative;padding:7px 0 7px 22px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);}
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  ul.clean.sample li::before{background:var(--sample);}
+  .note{font-size:12.5px;color:var(--muted);font-style:italic;}
+  .src-pill{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.04em;
+    padding:2px 6px;border-radius:4px;margin-left:6px;white-space:nowrap;}
+  .src-pill.pub{color:var(--accent);background:var(--accent-soft);}
+  .src-pill.inf{color:var(--muted);background:#F1EEE8;}
+  .src-pill.ill{color:var(--sample);background:var(--sample-bg);}
+
+  .reflinks{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px;}
+  .reflink{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--accent);
+    border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:#FCFBF8;text-decoration:none;}
+  .reflink:hover{border-color:var(--accent);text-decoration:none;}
+  .reflink svg{flex:none;}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0;}
+  .stat{background:var(--card);padding:16px 18px;}
+  .stat.s-sample{background:var(--sample-bg);}
+  .stat .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+  .stat .v{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--ink);line-height:1.1;}
+  .stat .v small{font-size:12px;color:var(--muted);font-weight:400;}
+  .stat .sub{font-size:11.5px;color:var(--muted);margin-top:4px;}
+  .stat.s-sample .v{color:var(--sample);}
+
+  .barset{margin:18px 0;}
+  .barrow{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:14px;padding:8px 0;}
+  .barrow .blabel{font-size:13px;color:var(--ink-soft);}
+  .bartrack{background:var(--line-soft);height:9px;border-radius:5px;overflow:hidden;}
+  .barfill{height:100%;background:linear-gradient(90deg,var(--accent),#2C7E78);border-radius:5px;}
+  .barval{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink);text-align:right;}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  @media(max-width:680px){.cols{grid-template-columns:1fr;gap:8px;}}
+
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0;}
+  .person{border:1px solid var(--line);border-radius:9px;padding:14px 16px;background:#FCFBF8;}
+  .person .nm{font-weight:600;color:var(--ink);font-size:14.5px;}
+  .person .rl{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .person.s-sample{background:var(--sample-bg);border-color:var(--sample-line);}
+  .person.s-sample .pill{display:inline-block;margin-top:8px;font-size:9.5px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--sample);background:#fff;border:1px solid var(--sample-line);padding:2px 7px;border-radius:10px;}
+
+  .newsitem{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line-soft);}
+  .newsitem:last-child{border-bottom:none;}
+  .newsitem .date{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--accent);flex:none;width:92px;padding-top:1px;}
+  .newsitem .nt{font-weight:600;color:var(--ink);font-size:14.5px;}
+  .newsitem .nt a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
+  .newsitem .nt a:hover{color:var(--accent);border-color:var(--accent);}
+  .newsitem .nd{font-size:13px;color:var(--ink-soft);margin-top:3px;}
+  .newsitem .ns{font-size:11px;color:var(--faint);margin-top:5px;font-family:"IBM Plex Mono",monospace;}
+  .news-asof{font-size:12px;color:var(--muted);margin:16px 0 4px;}
+  .news-asof .mono{color:var(--ink-soft);}
+  .news-fresh{border-left:3px solid var(--sample);background:var(--sample-bg);padding-left:13px;border-radius:0 6px 6px 0;}
+
+  .tbl-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:18px 0 14px;}
+  .ctrl label{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:5px;font-weight:600;}
+  select{font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:7px;padding:8px 30px 8px 11px;cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%23647383' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 10px center;min-width:140px;}
+  .tbl-reset{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;padding:9px 0;}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px;}
+  thead th{text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:600;
+    padding:13px 16px;border-bottom:1px solid var(--line);background:#FCFBF8;white-space:nowrap;}
+  thead th.sortable{cursor:pointer;user-select:none;} thead th.sortable:hover{color:var(--ink);}
+  thead th .arrow{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--accent);margin-left:4px;opacity:0;}
+  thead th.sorted .arrow{opacity:1;}
+  tbody td{padding:12px 16px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;} tbody tr:hover{background:#FCFBF8;}
+  td.val{font-family:"IBM Plex Mono",monospace;color:var(--ink);white-space:nowrap;}
+  td.date{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);white-space:nowrap;}
+  .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;display:inline-block;}
+  .b-won{color:var(--good);background:#E7F2EB;} .b-lost{color:var(--bad);background:#F6E9E7;}
+  .b-open{color:var(--accent);background:var(--accent-soft);} .b-stalled{color:var(--warn);background:var(--sample-bg);}
+  .b-renewed{color:#2A5E8A;background:#E6EEF6;}
+  .tbl-empty{padding:30px 16px;text-align:center;color:var(--muted);font-size:13px;}
+  .tbl-count{font-size:12px;color:var(--muted);margin-top:10px;}
+
+  .exec{background:linear-gradient(180deg,#FCFBF8,#fff);border-left:3px solid var(--accent);padding:4px 22px;border-radius:0 8px 8px 0;margin:10px 0;}
+  .wintheme{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft);}
+  .wintheme b{color:var(--accent);}
+
+  .pain{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;background:#FCFBF8;}
+  .pain .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .pain .pt{font-weight:600;color:var(--ink);font-size:15px;}
+  .pain .pd{font-size:13.5px;color:var(--ink-soft);margin-top:7px;}
+
+  .map td .mh{font-weight:600;color:var(--ink);}
+  .impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0;}
+  .impact .ic{border:1px solid var(--sample-line);background:var(--sample-bg);border-radius:9px;padding:13px 15px;}
+  .impact .ic .iv{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;color:var(--sample);}
+  .impact .ic .ik{font-size:12px;color:var(--ink-soft);margin-top:4px;}
+
+  /* outreach */
+  .regen{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 6px;}
+  .btn{font-family:"IBM Plex Sans",sans-serif;font-size:12.5px;font-weight:600;color:var(--accent);
+    background:var(--card);border:1px solid var(--accent);border-radius:7px;padding:8px 15px;cursor:pointer;transition:background .15s,color .15s;}
+  .btn:hover{background:var(--accent);color:#fff;} .btn:disabled{opacity:.55;cursor:default;}
+  .regen-status{font-size:12.5px;color:var(--muted);}
+  .regen-status b{color:var(--ink-soft);font-weight:600;}
+
+  .persona{border:1px solid var(--sample-line);border-radius:12px;margin:18px 0;background:#FFFDFA;overflow:hidden;}
+  .persona-head{background:var(--sample-bg);padding:16px 20px;border-bottom:1px solid var(--sample-line);}
+  .persona-head .pname{font-family:"Newsreader",serif;font-size:19px;font-weight:600;color:var(--ink);}
+  .persona-head .ptitles{font-size:12.5px;color:var(--muted);margin-top:4px;}
+  .persona-head .ptitles b{color:var(--ink-soft);font-weight:600;}
+  .persona-body{padding:6px 20px 20px;}
+  .pline{margin:13px 0;font-size:13.5px;color:var(--ink-soft);}
+  .pline b{color:var(--sample);font-weight:600;}
+  .copy{border:1px solid var(--line);border-radius:9px;background:var(--card);margin:12px 0;}
+  .copy-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap;}
+  .copy-h .cl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);}
+  .copy-h .subj{font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace;}
+  .copy-body{padding:13px 16px;font-size:13.5px;color:var(--ink-soft);line-height:1.62;white-space:pre-line;}
+
+  footer{max-width:1080px;margin:0 auto;padding:30px 24px 50px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;}
+  footer .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px;}
+  footer .legend span{display:inline-flex;align-items:center;gap:7px;color:var(--muted);}
+  footer .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;}
+
+  @media(max-width:560px){
+    h1.company{font-size:29px;}
+    .barrow{grid-template-columns:110px 1fr 70px;gap:10px;}
+    .sec-body,.sec-head{padding-left:18px;padding-right:18px;}
+    .wrap{padding:0 16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav" id="nav"><div class="nav-inner" id="navInner"></div></div>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="suitemark">
+      <span class="logo serif">L</span>
+      <span class="wm">Lily<b>Suite</b></span>
+      <span class="ver">DEMO · v2</span>
+    </div>
+    <div class="eyebrow">Target-Account Intelligence &amp; Outreach</div>
+    <div class="company-row">
+      <h1 class="company serif">Honeywell International Inc.</h1>
+      <span class="ticker">NASDAQ: HON</span>
+    </div>
+    <p class="summary">
+      A diversified industrial and automation leader executing a historic split into three independent public companies.
+      Advanced Materials spun off as Solstice in October 2025; the Aerospace separation (to trade as HONA) is now
+      scheduled for June 29, 2026. This suite pairs a public account picture with an illustrative outreach playbook.
+    </p>
+    <p class="offering">
+      <b>Illustrative offer being sold:</b> AI transformation &amp; consulting services from <b>Northwind AI Advisory</b>
+      — a fictional firm used only to make the sample outreach concrete.
+    </p>
+    <div class="updated">
+      <div><span class="lbl">Brief generated</span><span class="val mono" id="generatedStamp">—</span></div>
+      <div><span class="lbl">Public data current as of</span><span class="val mono" id="pubAsOf">Apr 23, 2026 · Q1 FY2026</span></div>
+    </div>
+    <div class="legend-row">
+      <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i> Public — verifiable from filings &amp; news</span>
+      <span><i style="background:#F1EEE8;border:1px solid var(--line)"></i> Inferred / generic framing</span>
+      <span><i style="background:var(--sample-bg);border:1px solid var(--sample-line)"></i> Illustrative — fabricated sample</span>
+    </div>
+
+    <div class="modtabs">
+      <div class="modtab active" data-mod="intel">
+        <div class="mt-step">MODULE 01 <span class="mt-arrow">→</span></div>
+        <div class="mt-name">Account Intelligence</div>
+        <div class="mt-desc">Account view, financials, news, strategic priorities &amp; pain points.</div>
+      </div>
+      <div class="modtab" data-mod="reach">
+        <div class="mt-step">MODULE 02 <span class="mt-arrow">→</span></div>
+        <div class="mt-name">Outreach Playbook</div>
+        <div class="mt-desc">Deal strategy, contacts, personas, and sample email &amp; LinkedIn copy.</div>
+      </div>
+    </div>
+    <div class="modhint">
+      <svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 8h12M9 4l5 4-5 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Select a module to switch between Account Intelligence and the Outreach Playbook.
+    </div>
+  </header>
+</div>
+
+<main class="wrap">
+
+<!-- ===================== MODULE 1: Account Intelligence ===================== -->
+<div class="module active" id="intel">
+
+  <section id="l1">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title serif">Account Snapshot</h2><span class="tag sample">Illustrative</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Fabricated sample data — how an account team might frame ownership, stage, and pipeline.</p>
+      <div class="stats">
+        <div class="stat s-sample"><div class="k">Account Tier</div><div class="v">Tier 1</div><div class="sub">Strategic / Named</div></div>
+        <div class="stat s-sample"><div class="k">Account Owner</div><div class="v" style="font-size:15px">A. Rivera</div><div class="sub">Enterprise — AMER</div></div>
+        <div class="stat s-sample"><div class="k">Relationship Stage</div><div class="v" style="font-size:15px">Active · Expansion</div><div class="sub">Multi-thread</div></div>
+        <div class="stat s-sample"><div class="k">Last Touch</div><div class="v" style="font-size:15px">Feb 24, 2026</div><div class="sub">Exec briefing</div></div>
+        <div class="stat s-sample"><div class="k">Open Pipeline</div><div class="v">$1.85M</div><div class="sub">3 active opportunities</div></div>
+        <div class="stat s-sample"><div class="k">Engagement Score</div><div class="v">72<small>/100</small></div><div class="sub">Sample composite</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="l2">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title serif">Company Overview</h2><span class="tag public">Public</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Honeywell is a diversified technology and manufacturing company founded in 1906, headquartered in Charlotte, North Carolina, and listed on Nasdaq as HON. It employs roughly 100,000 people worldwide (approximate).</p>
+      <p>For 2025 it reported four segments — Aerospace Technologies, Industrial Automation, Building Automation, and Energy &amp; Sustainability Solutions. Effective Q1 2026 it realigned Industrial Automation and Energy &amp; Sustainability into a new Process Automation and Technology segment, alongside a recomposed Industrial Automation segment.</p>
+      <p>The company is executing the largest restructuring in its modern history: a planned separation into three independent public companies — the automation-focused Honeywell (HON), a standalone Honeywell Aerospace (to trade as HONA, separation scheduled June 29, 2026), and Solstice Advanced Materials (already independent, trading as SOLS since October 2025).</p>
+      <div class="stats">
+        <div class="stat"><div class="k">Founded</div><div class="v">1906</div></div>
+        <div class="stat"><div class="k">Headquarters</div><div class="v" style="font-size:15px">Charlotte, NC</div></div>
+        <div class="stat"><div class="k">Listing</div><div class="v" style="font-size:15px">Nasdaq · HON</div></div>
+        <div class="stat"><div class="k">Chairman &amp; CEO</div><div class="v" style="font-size:15px">V. Kapur</div></div>
+        <div class="stat"><div class="k">Employees</div><div class="v">~100K<small> approx.</small></div></div>
+        <div class="stat"><div class="k">FY2025 Revenue</div><div class="v">~$40B<small> approx.</small></div><div class="sub">Continuing ops</div></div>
+        <div class="stat"><div class="k">Q1'26 Backlog</div><div class="v">$38.3B</div><div class="sub">Record</div></div>
+        <div class="stat"><div class="k">Aerospace Spin</div><div class="v" style="font-size:15px">Jun 29, 2026</div><div class="sub">Ticker HONA</div></div>
+      </div>
+      <h3 class="sub">References</h3>
+      <div class="reflinks">
+        <a class="reflink" href="https://www.nasdaq.com/market-activity/stocks/hon" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16"><path d="M6 3h7v7M13 3L5 11M11 9v4H3V5h4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Nasdaq quote (HON)</a>
+        <a class="reflink" href="https://www.sec.gov/ix?doc=/Archives/edgar/data/0000773840/000077384026000013/hon-20251231.htm" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16"><path d="M6 3h7v7M13 3L5 11M11 9v4H3V5h4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> FY2025 Form 10-K (filed Feb 2026)</a>
+        <a class="reflink" href="https://investor.honeywell.com" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 16 16"><path d="M6 3h7v7M13 3L5 11M11 9v4H3V5h4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Investor Relations</a>
+      </div>
+      <p class="note">Links to Honeywell's FY2025 Annual Report on Form 10-K (fiscal year ended Dec 31, 2025), filed Feb 17, 2026 · SEC accession 0000773840-26-000013.</p>
+    </div>
+  </section>
+
+  <section id="l3">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title serif">Financial Performance</h2><span class="tag public">Public · filings</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">From full-year 2025 and Q1 2026 results. Reported (GAAP) and adjusted figures differ; some totals are rounded or approximate.</p>
+      <div class="stats">
+        <div class="stat"><div class="k">FY2025 Adj. EPS</div><div class="v">$9.78</div><div class="sub">+12% YoY</div></div>
+        <div class="stat"><div class="k">FY2025 Free Cash Flow</div><div class="v">$5.1B</div><div class="sub">+20% YoY</div></div>
+        <div class="stat"><div class="k">Q1'26 Adj. EPS</div><div class="v">$2.45</div><div class="sub">+11% YoY</div></div>
+        <div class="stat"><div class="k">Q1'26 Sales</div><div class="v">$9.1B</div><div class="sub">+2% organic</div></div>
+        <div class="stat"><div class="k">Q1'26 Orders</div><div class="v">+7%</div><div class="sub">Organic</div></div>
+        <div class="stat"><div class="k">Q1'26 Backlog</div><div class="v">$38.3B</div><div class="sub">Record</div></div>
+      </div>
+      <h3 class="sub">Margin &amp; Growth Signals (approximate)</h3>
+      <div class="barset">
+        <div class="barrow"><span class="blabel">Aerospace adj. margin (FY25)</span><div class="bartrack"><div class="barfill" style="width:87%"></div></div><span class="barval">26.1%</span></div>
+        <div class="barrow"><span class="blabel">Q1'26 segment margin</span><div class="bartrack"><div class="barfill" style="width:78%"></div></div><span class="barval">23.3%</span></div>
+        <div class="barrow"><span class="blabel">Aerospace organic growth (FY25)</span><div class="bartrack"><div class="barfill" style="width:40%"></div></div><span class="barval">+12%</span></div>
+        <div class="barrow"><span class="blabel">Q1'26 organic sales</span><div class="bartrack"><div class="barfill" style="width:12%"></div></div><span class="barval">+2%</span></div>
+      </div>
+      <h3 class="sub">2026 Company Guidance (reaffirmed at Q1)</h3>
+      <ul class="clean">
+        <li>Sales of approximately <strong>$38.8B–$39.8B</strong>, organic growth 3–6%.</li>
+        <li>Adjusted EPS of <strong>$10.35–$10.65</strong>, up 6–9% versus 2025.</li>
+        <li>Free cash flow of <strong>$5.3B–$5.6B</strong>; segment margin expansion of ~20–60 bps.</li>
+      </ul>
+      <p class="note">GAAP results carry large one-time charges from the PSS/WWS held-for-sale process (the FY2025 10-K revised reported continuing-ops EPS to ~$6.94), so GAAP and adjusted figures diverge sharply. Verify exact figures against the filings before external use.</p>
+    </div>
+  </section>
+
+  <section id="l4">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title serif">Leadership &amp; Org Structure</h2><span class="tag public">Public</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Senior leadership named in public filings and announcements; assignments span the three emerging companies.</p>
+      <h3 class="sub">Honeywell (parent / automation-focused)</h3>
+      <div class="people">
+        <div class="person"><div class="nm">Vimal Kapur</div><div class="rl">Chairman &amp; Chief Executive Officer</div></div>
+        <div class="person"><div class="nm">Mike Stepniak</div><div class="rl">SVP &amp; Chief Financial Officer</div></div>
+      </div>
+      <h3 class="sub">Honeywell Aerospace (spin-off Jun 29, 2026 · HONA)</h3>
+      <div class="people">
+        <div class="person"><div class="nm">Jim Currier</div><div class="rl">President &amp; CEO designate</div></div>
+        <div class="person"><div class="nm">Josh Jepsen</div><div class="rl">CFO designate</div></div>
+        <div class="person"><div class="nm">John Donofrio</div><div class="rl">Chief Legal Officer designate</div></div>
+      </div>
+      <h3 class="sub">Solstice Advanced Materials (independent · SOLS)</h3>
+      <div class="people">
+        <div class="person"><div class="nm">David Sewell</div><div class="rl">President &amp; CEO</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="l5">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title serif">Recent News</h2><span class="tag public">Public · linked</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="news-asof">Sources current as of <span class="mono" id="newsAsOf">—</span>. Titles link to the original filing or press release.</p>
+      <div id="newsList">
+        <p class="note" id="newsFallback">Loading news from <span class="mono">./data/news.json</span>… If this message persists, the page is being opened directly from disk — serve it over HTTP (see the README) so the data file can load.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="l6">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title serif">Strategic Priorities &amp; Signals</h2><span class="tag public">Public</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Priorities and signals drawn from public disclosures (FY2025 and Q1 2026).</p>
+      <ul class="clean">
+        <li><strong>Three-way separation.</strong> Aerospace spin-off scheduled for June 29, 2026 (to trade as HONA), after the completed Solstice spin-off — creating three public companies.</li>
+        <li><strong>Portfolio optimization.</strong> Agreement to sell Warehouse &amp; Workflow Solutions to American Industrial Partners; the Productivity Solutions &amp; Services sale is also pending, both targeted to close in H2 2026 — narrowing to a core automation portfolio.</li>
+        <li><strong>Segment realignment.</strong> A new Process Automation and Technology segment was formed effective Q1 2026.</li>
+        <li><strong>Connected software &amp; recurring revenue.</strong> Continued public emphasis on the Honeywell Forge platform.</li>
+        <li><strong>Operating discipline.</strong> The "Accelerator" operating system underpins margin and execution.</li>
+        <li><strong>Record demand.</strong> Backlog at a record ~$38.3B exiting Q1 2026; an Aerospace Investor Day was held June 3, 2026.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="l7">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title serif">Company Pain Points</h2><span class="tag mixed">Public-derived</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Pain points an AI-transformation buyer might feel, mapped from public signals. <span class="src-pill pub">public signal</span> = anchored to a disclosure; <span class="src-pill inf">inferred</span> = general reasoning.</p>
+      <div class="pain"><div class="ph"><span class="pt">Separation execution load</span><span class="src-pill pub">public signal</span></div><div class="pd">Splitting into three companies — with the Aerospace spin dated June 29, 2026 and two divestitures closing in H2 — means duplicating or rebuilding functions, data, and processes under a tight clock.</div></div>
+      <div class="pain"><div class="ph"><span class="pt">Systems &amp; data fragmentation from carve-out</span><span class="src-pill inf">inferred</span></div><div class="pd">Carve-outs typically splinter shared systems and data ownership, creating integration, reporting, and governance gaps as entities stand up independently.</div></div>
+      <div class="pain"><div class="ph"><span class="pt">Scaling operations against record backlog</span><span class="src-pill pub">public signal</span></div><div class="pd">A record ~$38.3B backlog puts pressure on capacity, supply chain, and throughput — areas where automation and AI-enabled operations are often pursued.</div></div>
+      <div class="pain"><div class="ph"><span class="pt">Turning digital ambition into operational capability</span><span class="src-pill pub">public signal</span></div><div class="pd">Public emphasis on connected software and recurring revenue (Forge) raises the bar for embedding AI across the org rather than running isolated pilots.</div></div>
+      <div class="pain"><div class="ph"><span class="pt">Margin &amp; efficiency mandate</span><span class="src-pill pub">public signal</span></div><div class="pd">2026 guidance assumes continued margin expansion; the "Accelerator" operating system signals appetite for structured efficiency programs.</div></div>
+      <div class="pain"><div class="ph"><span class="pt">Talent &amp; change capacity during reorg</span><span class="src-pill inf">inferred</span></div><div class="pd">Large restructurings stretch leadership attention and change capacity, which can slow unrelated transformation work without outside support.</div></div>
+    </div>
+  </section>
+
+  <section id="l8">
+    <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title serif">Where AI Transformation Fits</h2><span class="tag mixed">Public-derived + illustrative</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <div class="wintheme"><b>Win theme.</b> Position AI transformation as the way to run three companies leaner from day one — turning the separation from a cost-and-risk event into an operating-model upgrade, with AI absorbing repetitive carve-out work and embedding into the digital strategy.</div>
+
+      <h3 class="sub">Business challenges mapped to approach</h3>
+      <p class="note">Challenges are anchored to public signals; the approach and outcomes are an illustrative consulting framing, not a claim about results. Benchmarks below are placeholder figures.</p>
+      <div class="tbl-wrap">
+        <table class="map">
+          <thead><tr><th>Business challenge</th><th>Public signal</th><th>AI transformation approach</th><th>Illustrative outcome</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="mh">Stand up three companies fast</span></td>
+              <td>Aerospace spin Jun 29, 2026; two divestitures in H2 <span class="src-pill pub">public</span></td>
+              <td>Operating-model design per entity; AI to automate repetitive separation workstreams instead of re-staffing.</td>
+              <td>Faster function stand-up; fewer temporary hires <span class="src-pill ill">illustrative</span></td>
+            </tr>
+            <tr>
+              <td><span class="mh">Fragmented systems &amp; data</span></td>
+              <td>Carve-out complexity <span class="src-pill inf">inferred</span></td>
+              <td>Data-ownership and platform decisions set early; shared AI foundations that survive the split.</td>
+              <td>Less rework; AI investments compound vs. restart per company <span class="src-pill ill">illustrative</span></td>
+            </tr>
+            <tr>
+              <td><span class="mh">Convert backlog to throughput</span></td>
+              <td>Record ~$38.3B backlog <span class="src-pill pub">public</span></td>
+              <td>AI-enabled operations across planning, supply chain, and service workflows.</td>
+              <td>Higher throughput without proportional cost <span class="src-pill ill">illustrative</span></td>
+            </tr>
+            <tr>
+              <td><span class="mh">Pilots that don't scale</span></td>
+              <td>Forge / connected-software push <span class="src-pill pub">public</span></td>
+              <td>Move from isolated pilots to capability embedded in the operating model and tied to recurring-revenue goals.</td>
+              <td>More pilots reach production; clearer value capture <span class="src-pill ill">illustrative</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Expected impact (illustrative placeholders)</h3>
+      <div class="impact">
+        <div class="ic"><div class="iv">↓ weeks</div><div class="ik">Time to stand up separated functions</div></div>
+        <div class="ic"><div class="iv">↑ pilots→prod</div><div class="ik">Share of AI pilots reaching production</div></div>
+        <div class="ic"><div class="iv">↓ manual</div><div class="ik">Manual effort in carve-out workstreams</div></div>
+        <div class="ic"><div class="iv">→ margin</div><div class="ik">Supports the 2026 margin-expansion goal</div></div>
+      </div>
+      <p class="note">All impact figures are placeholders — replace with real, defensible benchmarks before any external use.</p>
+    </div>
+  </section>
+
+  <section id="l9">
+    <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title serif">Risks &amp; Watch Items</h2><span class="tag mixed">Public-derived</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <ul class="clean">
+        <li><strong>Three-way separation execution.</strong> The June 29 Aerospace (HONA) spin, on top of the completed Solstice carve-out, means Honeywell is splitting leadership, systems, and processes across three companies at once — real bandwidth and sequencing risk through 2026.</li>
+        <li><strong>Two divestitures mid-flight.</strong> The pending PSS sale and the WWS sale to American Industrial Partners add parallel carve-out work and closing risk in the second half of 2026.</li>
+        <li><strong>Decision-maker churn.</strong> Executives are being assigned across HON, HONA, and SOLS (including the newly named Aerospace leadership team), so account ownership and budget authority are actively moving.</li>
+        <li><strong>GAAP vs. adjusted divergence.</strong> The PSS/WWS impairments already widened the gap between Honeywell's reported and adjusted results, which can obscure underlying performance quarter to quarter.</li>
+        <li><strong>End-market cyclicality.</strong> Honeywell's Aerospace, Building Automation, and Industrial/Process Automation segments are exposed to aerospace cycles, construction, and industrial capex.</li>
+        <li><strong>Global manufacturing &amp; tariffs.</strong> Honeywell's worldwide manufacturing footprint carries input-cost and trade-policy exposure that management has publicly flagged and is actively mitigating.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="l10">
+    <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title serif">Engagement &amp; Opportunity History</h2><span class="tag sample">Illustrative</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Fabricated sample data — filter by stage and outcome, sort by value or date.</p>
+      <div class="tbl-controls">
+        <div class="ctrl"><label for="fStage">Stage</label><select id="fStage"><option value="">All stages</option></select></div>
+        <div class="ctrl"><label for="fOutcome">Outcome</label><select id="fOutcome"><option value="">All outcomes</option></select></div>
+        <button class="tbl-reset" id="resetBtn">Reset</button>
+      </div>
+      <div class="tbl-wrap">
+        <table id="engTable">
+          <thead><tr>
+            <th>Engagement</th><th>Stage</th>
+            <th class="sortable" data-sort="value">Value <span class="arrow"></span></th>
+            <th class="sortable" data-sort="date">Date <span class="arrow"></span></th>
+            <th>Outcome</th>
+          </tr></thead>
+          <tbody id="engBody"></tbody>
+        </table>
+      </div>
+      <div class="tbl-count" id="tblCount"></div>
+    </div>
+  </section>
+
+  <section id="l11">
+    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title serif">Executive Summary</h2><span class="tag mixed">Public + framing</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <div class="exec">
+        <p>Honeywell is a financially healthy diversified industrial in the middle of a defining transformation — a planned split into three public companies, with Solstice already separated and the Aerospace spin-off (HONA) scheduled for June 29, 2026. It is carrying a record ~$38.3B backlog and reaffirmed a 2026 outlook of continued growth and margin expansion.</p>
+        <p>For an AI-transformation and consulting pitch, the separation is the dominant theme: it concentrates demand for operating-model design, carve-out data and process readiness, and change capacity, while the public push toward connected software and recurring revenue creates an opening to move from pilots to embedded capability. The risk is timing — decision-makers and budgets are in motion as the org restructures.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== MODULE 2: Outreach Playbook ===================== -->
+<div class="module" id="reach">
+
+  <section id="r1">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title serif">Outreach Overview</h2><span class="tag mixed">How to use</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">A sample outreach playbook for selling <strong>AI transformation &amp; consulting services</strong> (from the fictional <strong>Northwind AI Advisory</strong>) into Honeywell during its separation.</p>
+      <p>Every persona, contact, and message below is <strong>fabricated sample copy</strong>. The hooks are anchored to <em>real public signals</em> (the June 29 Aerospace spin, the WWS/PSS divestitures, the record ~$38.3B backlog, the connected-software push) so the copy reads as grounded — but the outreach, recipients, and sender are illustrative. Replace bracketed placeholders like <span class="mono">[First Name]</span> and <span class="mono">[Your Name]</span> before any real use.</p>
+      <div class="regen">
+        <button class="btn" id="regenBtn">↻ Regenerate outreach copy</button>
+        <span class="regen-status" id="regenStatus">Showing the original sample copy set.</span>
+      </div>
+      <p class="note">Demo behavior: this reads an alternate copy set from the committed <span class="mono">./data/playbooks.json</span> file and swaps it in, so you can see the copy update. Click again to revert. The page makes no live network calls except the Google Fonts CDN — edit <span class="mono">data/playbooks.json</span> to change the regenerated copy. No endpoints or API keys live in this file.</p>
+    </div>
+  </section>
+
+  <section id="r2">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title serif">Deal Strategy &amp; Multi-Threading</h2><span class="tag sample">Illustrative</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">A sample account approach — how a team might sequence and multi-thread the relationship. Strategy framing is illustrative; it leans on the public signals above.</p>
+      <div class="wintheme"><b>Account win theme.</b> Make AI transformation the engine that lets each new company launch lean — not a project that competes with the separation for attention, but the thing that makes the separation go faster and cost less.</div>
+
+      <h3 class="sub">Recommended entry point &amp; sequence</h3>
+      <ul class="clean sample">
+        <li><strong>Enter through Operations / Transformation.</strong> They own the separation-execution pain and feel the timeline most directly — the easiest "why now."</li>
+        <li><strong>Thread to IT / Digital next.</strong> They own the data and platform decisions that make or break whether AI scales across the new entities.</li>
+        <li><strong>Bring in Finance to fund and quantify.</strong> Tie the work to the 2026 margin-expansion goal and separation costs.</li>
+        <li><strong>Secure an executive sponsor.</strong> A COO or CTO-level sponsor unlocks budget and cross-functional access during a busy reorg.</li>
+      </ul>
+
+      <h3 class="sub">Multi-thread map</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Thread</th><th>Primary motivation</th><th>What they unlock</th><th>Risk if ignored</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mh">Operations / Transformation</span></td><td>Hit the separation timeline without disruption</td><td>Problem definition, urgency, internal champion</td><td>No clear "why now"; deal drifts</td></tr>
+            <tr><td><span class="mh">IT / Digital</span></td><td>Make AI scale, not stall, across entities</td><td>Data &amp; platform decisions; technical credibility</td><td>Pilots that never reach production</td></tr>
+            <tr><td><span class="mh">Finance</span></td><td>Protect margin; control separation cost</td><td>Funding and value quantification</td><td>No budget owner; stalls at proposal</td></tr>
+            <tr><td><span class="mh">Executive sponsor (COO/CTO)</span></td><td>De-risk the separation overall</td><td>Cross-functional mandate and air cover</td><td>Coalition has no top-down pull</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">All names, threads, and sequencing are illustrative sample strategy.</p>
+    </div>
+  </section>
+
+  <section id="r3">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title serif">Contacts &amp; Buyer Map</h2><span class="tag sample">Illustrative</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Fabricated sample contacts, mapped to personas and threads. Names are obvious placeholders.</p>
+      <div class="people">
+        <div class="person s-sample"><div class="nm">John Smith</div><div class="rl">Chief Operating Officer</div><span class="pill">Operations · entry thread</span></div>
+        <div class="person s-sample"><div class="nm">Alex Example</div><div class="rl">VP, Transformation</div><span class="pill">Operations · champion</span></div>
+        <div class="person s-sample"><div class="nm">Bob Burger</div><div class="rl">Chief Information Officer</div><span class="pill">IT / Digital thread</span></div>
+        <div class="person s-sample"><div class="nm">Sam Sample</div><div class="rl">Director, Digital &amp; Data</div><span class="pill">IT / Digital · technical</span></div>
+        <div class="person s-sample"><div class="nm">Jane Doe</div><div class="rl">Chief Financial Officer</div><span class="pill">Finance · funding</span></div>
+        <div class="person s-sample"><div class="nm">Pat Placeholder</div><div class="rl">VP, FP&amp;A</div><span class="pill">Finance · value model</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="r4">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title serif">Persona Playbooks &amp; Sample Copy</h2><span class="tag sample">Illustrative</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="sec-body">
+      <p class="lead">Three personas, each with target titles, primary pain, a "why now" angle, two emails, a LinkedIn note, a short call script, and discovery questions. All copy is fabricated sample and updates when you regenerate.</p>
+
+      <!-- Operations -->
+      <div class="persona">
+        <div class="persona-head">
+          <div class="pname">Operations / Transformation Leader</div>
+          <div class="ptitles"><b>Target titles:</b> COO, VP Operations, VP Transformation, Head of Operational Excellence</div>
+        </div>
+        <div class="persona-body">
+          <div class="pline"><b>Primary pain:</b> Delivering operating-model change across three separating companies on a June 29 timeline without disrupting performance.</div>
+          <div class="pline" id="op-angle"><b>Why now:</b> The Aerospace spin date is set and two divestitures close in H2 — the separation workload peaks in the next two quarters.</div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Email 1 · Initial</span><span class="subj">Subj: Standing up three companies by June 29</span></div>
+            <div class="copy-body" id="op-email1">Hi [First Name],
+
+With the Aerospace spin set for June 29 and the WWS and PSS divestitures closing in the second half, the operating-model lift of running independent companies is hard to overstate — duplicated functions, split data, and new processes, all on a clock.
+
+At Northwind AI Advisory we help large industrials design lean operating models for newly separated entities and use AI to absorb the repetitive carve-out work rather than re-staffing for it.
+
+Worth 15 minutes to compare notes on how peers are sequencing this?
+
+Best,
+[Your Name]</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Email 2 · Follow-up</span><span class="subj">Subj: The work that doesn't move the backlog</span></div>
+            <div class="copy-body" id="op-email2">Hi [First Name],
+
+Following up — with a record backlog near $38B, the last thing a separation should do is pull operations capacity into manual carve-out tasks.
+
+We typically find a meaningful share of separation work can be automated or AI-assisted, freeing your team for throughput. Happy to share a short view of where that tends to land first.
+
+Best,
+[Your Name]</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">LinkedIn note</span></div>
+            <div class="copy-body" id="op-li">[First Name] — following Honeywell's three-way separation with interest. We help industrials stand up lean operating models for newly independent businesses. Would value connecting.</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Call / voicemail</span></div>
+            <div class="copy-body" id="op-call">Hi [First Name], [Your Name] at Northwind AI Advisory. I work with operations leaders standing up newly separated companies — using AI to take the repetitive carve-out work off the team so you can hold the June timeline without adding headcount. I'll follow up by email; my number is [number].</div>
+          </div>
+          <h3 class="sub">Discovery questions</h3>
+          <ul class="clean sample">
+            <li>How are you sequencing operating-model decisions across the separating entities?</li>
+            <li>Where is separation work pulling capacity away from delivering the backlog?</li>
+            <li>What would have to be true for AI to absorb carve-out work rather than adding headcount?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Finance -->
+      <div class="persona">
+        <div class="persona-head">
+          <div class="pname">Finance Leader</div>
+          <div class="ptitles"><b>Target titles:</b> CFO, VP Finance, FP&amp;A Director, Controller</div>
+        </div>
+        <div class="persona-body">
+          <div class="pline"><b>Primary pain:</b> Protecting margin and hitting 2026 expansion targets while absorbing separation costs and divestiture noise.</div>
+          <div class="pline" id="fin-angle"><b>Why now:</b> 2026 guidance was reaffirmed at Q1 even as GAAP results carried large PSS/WWS impairment charges — the margin story has to stay clean through the split.</div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Email 1 · Initial</span><span class="subj">Subj: Margin expansion through a three-way split</span></div>
+            <div class="copy-body" id="fin-email1">Hi [First Name],
+
+2026 guidance assumes continued segment-margin expansion even as the Aerospace separation completes in June — a tall order while standing up independent finance, reporting, and controls.
+
+Northwind AI Advisory helps finance leaders use AI to take cost and manual effort out of close, reporting, and separation workstreams, so efficiency targets don't depend on the reorg cooperating.
+
+Open to a brief call to see if any of this maps to your priorities?
+
+Best,
+[Your Name]</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Email 2 · Follow-up</span><span class="subj">Subj: Keeping the noise out of the numbers</span></div>
+            <div class="copy-body" id="fin-email2">Hi [First Name],
+
+Quick follow-up. Separations and divestitures generate one-time charges and reporting complexity that can obscure underlying performance — this year's impairments are a good example.
+
+We help teams stand up cleaner, more automated reporting through a separation so the operating story stays legible. Happy to share where that's highest-leverage.
+
+Best,
+[Your Name]</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">LinkedIn note</span></div>
+            <div class="copy-body" id="fin-li">[First Name] — we work with finance leaders protecting margin through complex separations using AI in close and reporting. Given Honeywell's split, thought it might be relevant. Open to connecting.</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Call / voicemail</span></div>
+            <div class="copy-body" id="fin-call">Hi [First Name], [Your Name] at Northwind AI Advisory. We help CFOs protect margin through separations by taking manual effort out of close and reporting — so the 2026 expansion target doesn't hinge on the reorg going perfectly. I'll send a short note; reach me at [number].</div>
+          </div>
+          <h3 class="sub">Discovery questions</h3>
+          <ul class="clean sample">
+            <li>How much of your 2026 margin plan depends on the separation going smoothly?</li>
+            <li>Where does manual effort concentrate in close and reporting today?</li>
+            <li>What reporting complexity worries you most as the entities separate?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- IT / Digital -->
+      <div class="persona">
+        <div class="persona-head">
+          <div class="pname">IT / Digital Leader</div>
+          <div class="ptitles"><b>Target titles:</b> CIO, CTO, CDO, VP Digital, Head of Data</div>
+        </div>
+        <div class="persona-body">
+          <div class="pline"><b>Primary pain:</b> Turning the connected-software and AI ambition into embedded capability — not scattered pilots — while untangling shared systems across the carve-out.</div>
+          <div class="pline" id="it-angle"><b>Why now:</b> Data ownership and platform decisions for each new entity get locked in during separation; getting them right early is what lets AI scale afterward.</div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Email 1 · Initial</span><span class="subj">Subj: From AI pilots to operating capability</span></div>
+            <div class="copy-body" id="it-email1">Hi [First Name],
+
+Honeywell's public emphasis on connected software and recurring revenue sets a high bar — and a separation is exactly when shared systems and data ownership get hardest to manage.
+
+Northwind AI Advisory helps digital leaders move from isolated AI pilots to capability embedded in the operating model, with the data foundations to survive a carve-out.
+
+Would a 15-minute exchange on how peers are approaching this be useful?
+
+Best,
+[Your Name]</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Email 2 · Follow-up</span><span class="subj">Subj: Data ownership through a carve-out</span></div>
+            <div class="copy-body" id="it-email2">Hi [First Name],
+
+Following up. The fastest way to stall AI ambition is to enter a separation without clear data ownership and platform decisions for each new entity.
+
+We help teams set that foundation early so AI work compounds instead of restarting per company. Happy to share a short readiness view.
+
+Best,
+[Your Name]</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">LinkedIn note</span></div>
+            <div class="copy-body" id="it-li">[First Name] — we help digital leaders turn AI ambition into embedded capability, especially through separations. Honeywell's split makes this timely. Would value connecting.</div>
+          </div>
+          <div class="copy">
+            <div class="copy-h"><span class="cl">Call / voicemail</span></div>
+            <div class="copy-body" id="it-call">Hi [First Name], [Your Name] at Northwind AI Advisory. We help CIOs and CDOs get data ownership and platform decisions right during a separation so AI scales across the new companies instead of restarting in each. I'll follow up by email; my number is [number].</div>
+          </div>
+          <h3 class="sub">Discovery questions</h3>
+          <ul class="clean sample">
+            <li>How will data ownership and platforms be divided across the new entities?</li>
+            <li>Which AI pilots are ready to become operating capability, and what's blocking them?</li>
+            <li>What would let AI investments compound rather than restart per company?</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<footer>
+  <div class="legend">
+    <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i> Public — filings, releases &amp; public news</span>
+    <span><i style="background:#F1EEE8;border:1px solid var(--line)"></i> Inferred / generic framing</span>
+    <span><i style="background:var(--sample-bg);border:1px solid var(--sample-line)"></i> Illustrative — fabricated sample</span>
+  </div>
+  Demonstration suite. Public company information is paired with illustrative sample account, contact, persona, and
+  outreach data. "Northwind AI Advisory," all contacts, engagements, and outreach copy are fictional. Not affiliated
+  with, endorsed by, or an official record of Honeywell International Inc. Verify all figures against primary sources
+  before any external use. Not investment advice.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* === Static demo. All data is read from committed JSON files under ./data/ (relative paths,
+         so it works under the /account-intel-demo/ subpath). No live network calls are made
+         except the Google Fonts CDN. === */
+  var NEWS_URL = './data/news.json';
+  var PLAYBOOKS_URL = './data/playbooks.json';
+
+  function setOffsets(){
+    var nav=document.querySelector('.nav');
+    if(nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight+'px');
+  }
+  function fmt(d){return d.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+  /* The "Brief generated" stamp is set from the timestamp field in news.json (see loadNews below),
+     not from page-load time. */
+
+  /* collapsible sections */
+  Array.prototype.slice.call(document.querySelectorAll('section')).forEach(function(sec){
+    sec.querySelector('.sec-head').addEventListener('click',function(){ sec.classList.toggle('collapsed'); setOffsets(); });
+  });
+
+  /* nav + scrollspy, rebuilt per active module */
+  var navInner=document.getElementById('navInner'), spy=null;
+  function buildNavFor(moduleEl){
+    navInner.innerHTML='';
+    if(spy){spy.disconnect();}
+    spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          Array.prototype.slice.call(navInner.children).forEach(function(c){c.classList.remove('active');});
+          var link=navInner.querySelector('a[data-target="'+e.target.id+'"]');
+          if(link){
+            link.classList.add('active');
+            var lr=link.getBoundingClientRect(), pr=navInner.getBoundingClientRect();
+            if(lr.left<pr.left||lr.right>pr.right){ navInner.scrollLeft += (lr.left-pr.left)-(pr.width/2-lr.width/2); }
+          }
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    Array.prototype.slice.call(moduleEl.querySelectorAll('section')).forEach(function(sec){
+      var num=sec.querySelector('.sec-num').textContent, title=sec.querySelector('.sec-title').textContent;
+      var a=document.createElement('a');
+      a.setAttribute('data-target',sec.id);
+      a.innerHTML='<span class="num">'+num+'</span>'+title;
+      a.addEventListener('click',function(){
+        sec.classList.remove('collapsed'); setOffsets();
+        var top=sec.getBoundingClientRect().top+window.pageYOffset-(document.querySelector('.nav').offsetHeight+14);
+        window.scrollTo({top:top,behavior:'smooth'});
+      });
+      navInner.appendChild(a); spy.observe(sec);
+    });
+  }
+
+  var modtabs=Array.prototype.slice.call(document.querySelectorAll('.modtab'));
+  function activate(modId){
+    document.querySelectorAll('.module').forEach(function(m){m.classList.toggle('active',m.id===modId);});
+    modtabs.forEach(function(t){t.classList.toggle('active',t.getAttribute('data-mod')===modId);});
+    buildNavFor(document.getElementById(modId)); setOffsets();
+  }
+  modtabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      activate(t.getAttribute('data-mod'));
+      var y=document.querySelector('.modtabs').getBoundingClientRect().top+window.pageYOffset-12;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  });
+
+  /* engagement table */
+  var engagements=[
+    {name:'Executive discovery briefing',stage:'Discovery',value:0,date:'2026-02-24',outcome:'Open'},
+    {name:'Transformation scoping workshop',stage:'Qualification',value:240000,date:'2026-01-15',outcome:'Open'},
+    {name:'Separation readiness proposal',stage:'Proposal',value:610000,date:'2025-12-08',outcome:'Open'},
+    {name:'Ops automation pilot',stage:'Closed Won',value:185000,date:'2025-11-19',outcome:'Won'},
+    {name:'Enterprise AI program',stage:'Negotiation',value:1000000,date:'2025-11-02',outcome:'Stalled'},
+    {name:'Advisory retainer renewal',stage:'Closed Won',value:420000,date:'2025-09-30',outcome:'Renewed'},
+    {name:'Regional rollout (EMEA)',stage:'Closed Lost',value:330000,date:'2025-08-12',outcome:'Lost'},
+    {name:'Data readiness assessment',stage:'Closed Won',value:95000,date:'2025-06-21',outcome:'Won'},
+    {name:'Analytics capability review',stage:'On Hold',value:150000,date:'2025-05-09',outcome:'Stalled'},
+    {name:'Initial advisory evaluation',stage:'Closed Lost',value:75000,date:'2025-03-17',outcome:'Lost'}
+  ];
+  var outcomeClass={Won:'b-won',Lost:'b-lost',Open:'b-open',Stalled:'b-stalled',Renewed:'b-renewed'};
+  function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i;});}
+  var stageSel=document.getElementById('fStage'), outSel=document.getElementById('fOutcome');
+  uniq(engagements.map(function(e){return e.stage;})).forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;stageSel.appendChild(o);});
+  uniq(engagements.map(function(e){return e.outcome;})).forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;outSel.appendChild(o);});
+  var sortKey=null, sortDir=1;
+  function money(v){return v===0?'—':'$'+v.toLocaleString();}
+  function renderTbl(){
+    var rows=engagements.slice();
+    if(stageSel.value) rows=rows.filter(function(r){return r.stage===stageSel.value;});
+    if(outSel.value) rows=rows.filter(function(r){return r.outcome===outSel.value;});
+    if(sortKey) rows.sort(function(a,b){
+      var av=sortKey==='date'?new Date(a.date).getTime():a.value, bv=sortKey==='date'?new Date(b.date).getTime():b.value;
+      return (av-bv)*sortDir;
+    });
+    var body=document.getElementById('engBody'); body.innerHTML='';
+    if(rows.length===0){ body.innerHTML='<tr><td colspan="5" class="tbl-empty">No engagements match the current filters.</td></tr>'; }
+    else rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      var d=new Date(r.date+'T00:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+      tr.innerHTML='<td>'+r.name+'</td><td>'+r.stage+'</td><td class="val">'+money(r.value)+'</td><td class="date">'+d+'</td><td><span class="badge '+(outcomeClass[r.outcome]||'')+'">'+r.outcome+'</span></td>';
+      body.appendChild(tr);
+    });
+    document.getElementById('tblCount').textContent='Showing '+rows.length+' of '+engagements.length+' sample engagements'+(sortKey?' · sorted by '+sortKey+' ('+(sortDir===1?'ascending':'descending')+')':'');
+    document.querySelectorAll('#engTable thead th.sortable').forEach(function(th){
+      th.classList.remove('sorted'); th.querySelector('.arrow').textContent='';
+      if(th.dataset.sort===sortKey){ th.classList.add('sorted'); th.querySelector('.arrow').textContent=sortDir===1?'▲':'▼'; }
+    });
+  }
+  stageSel.addEventListener('change',renderTbl);
+  outSel.addEventListener('change',renderTbl);
+  document.getElementById('resetBtn').addEventListener('click',function(){stageSel.value='';outSel.value='';sortKey=null;sortDir=1;renderTbl();});
+  document.querySelectorAll('#engTable thead th.sortable').forEach(function(th){
+    th.addEventListener('click',function(){var k=th.dataset.sort; if(sortKey===k){sortDir*=-1;}else{sortKey=k;sortDir=-1;} renderTbl();});
+  });
+  renderTbl();
+
+  /* === Regenerate outreach copy: read an alternate copy set from the committed ./data/playbooks.json === */
+  function applyCopy(map){
+    Object.keys(map).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.textContent=map[id];
+    });
+  }
+  /* Build the inner DOM of one news row. Text is set via textContent — no HTML injection. */
+  function newsInner(n){
+    var frag=document.createDocumentFragment();
+    var date=document.createElement('span'); date.className='date'; date.textContent=n.date||'New';
+    var body=document.createElement('div');
+    var nt=document.createElement('div'); nt.className='nt';
+    if(n.url){ var a=document.createElement('a'); a.href=n.url; a.target='_blank'; a.rel='noopener'; a.textContent=n.title||''; nt.appendChild(a); }
+    else { nt.textContent=n.title||''; }
+    var nd=document.createElement('div'); nd.className='nd'; nd.textContent=n.desc||'';
+    var ns=document.createElement('div'); ns.className='ns'; ns.textContent=n.source||'';
+    body.appendChild(nt); body.appendChild(nd); body.appendChild(ns);
+    frag.appendChild(date); frag.appendChild(body);
+    return frag;
+  }
+  function applyNews(items){
+    if(!items||!items.length) return;
+    var list=document.getElementById('newsList');
+    items.slice().reverse().forEach(function(n){
+      var div=document.createElement('div');
+      div.className='newsitem news-fresh';
+      div.appendChild(newsInner(n));
+      list.insertBefore(div, list.firstChild);
+    });
+  }
+
+  /* Initial Recent News render + the "Brief generated" stamp, all read from ./data/news.json.
+     The stamp reflects the file's `generated` timestamp, not page-load time. */
+  function loadNews(){
+    return fetch(NEWS_URL).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(data){
+      var list=document.getElementById('newsList'); list.innerHTML='';
+      (data.items||[]).forEach(function(n){
+        var div=document.createElement('div'); div.className='newsitem';
+        div.appendChild(newsInner(n));
+        list.appendChild(div);
+      });
+      var stamp=document.getElementById('generatedStamp');
+      if(stamp&&data.generated){ var d=new Date(data.generated); stamp.textContent=isNaN(d.getTime())?String(data.generated):fmt(d); }
+      var asOf=document.getElementById('newsAsOf'); if(asOf&&data.asOf) asOf.textContent=data.asOf;
+      var pub=document.getElementById('pubAsOf'); if(pub&&data.publicDataAsOf) pub.textContent=data.publicDataAsOf;
+    }).catch(function(err){
+      var stamp=document.getElementById('generatedStamp'); if(stamp) stamp.textContent='unavailable';
+      var fb=document.getElementById('newsFallback');
+      if(fb) fb.textContent='Could not load ./data/news.json ('+(err&&err.message||'error')+'). Serve this folder over HTTP (see the README) rather than opening the file directly from disk.';
+    });
+  }
+
+  /* Regenerate: pull an alternate copy set from ./data/playbooks.json and toggle it in/out.
+     The original copy is snapshotted on first apply so revert restores it exactly. */
+  var regenBtn=document.getElementById('regenBtn'), regenStatus=document.getElementById('regenStatus');
+  var regenOn=false, playbookData=null, originalCopy={};
+  function snapshotOriginal(map){
+    Object.keys(map).forEach(function(id){
+      if(!(id in originalCopy)){ var el=document.getElementById(id); if(el) originalCopy[id]=el.textContent; }
+    });
+  }
+  function loadPlaybooks(){
+    if(playbookData) return Promise.resolve(playbookData);
+    return fetch(PLAYBOOKS_URL).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(d){ playbookData=d; return d; });
+  }
+  regenBtn.addEventListener('click',function(){
+    regenBtn.disabled=true;
+    if(!regenOn){
+      loadPlaybooks().then(function(d){
+        snapshotOriginal(d.copy||{});
+        applyCopy(d.copy||{});
+        applyNews(d.news||[]);
+        regenOn=true;
+        regenStatus.innerHTML='Regenerated from <b>data/playbooks.json</b>'+(d.label?(' · '+d.label):'')+'. Click again to revert.';
+      }).catch(function(err){
+        regenStatus.textContent='Could not load data/playbooks.json ('+(err&&err.message||'error')+').';
+      }).then(function(){ regenBtn.disabled=false; });
+    } else {
+      applyCopy(originalCopy);
+      Array.prototype.slice.call(document.querySelectorAll('#newsList .news-fresh')).forEach(function(n){n.remove();});
+      regenOn=false; regenBtn.disabled=false;
+      regenStatus.textContent='Reverted to the original sample copy. Click again to re-apply the regenerated set.';
+    }
+  });
+
+  activate('intel');
+  loadNews();
+  window.addEventListener('resize',setOffsets);
+})();
+</script>
+</body>
+</html>

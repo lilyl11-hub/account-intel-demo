@@ -1,0 +1,49 @@
+{
+  "generated": "2026-06-04T09:00:00-04:00",
+  "asOf": "Jun 4, 2026",
+  "publicDataAsOf": "Apr 23, 2026 · Q1 FY2026",
+  "items": [
+    {
+      "date": "Apr 23, 2026",
+      "title": "Q1 2026 results; agrees to sell Warehouse & Workflow Solutions",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000773840/000077384026000055/exhibit99-q12026earningsre.htm",
+      "desc": "Sales up 2% organic, orders up 7% to a ~$38.3B backlog; WWS to be sold to American Industrial Partners; Aerospace spin-off dated June 29, 2026; 2026 outlook reaffirmed.",
+      "source": "SEC 8-K · Honeywell IR"
+    },
+    {
+      "date": "Mar 3, 2026",
+      "title": "Honeywell Aerospace files Form 10; Investor Day set for June 3",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000773840/000077384026000017/exhibit991-pressrelease332.htm",
+      "desc": "A milestone toward the spin-off; the business is expected to list on Nasdaq as HONA.",
+      "source": "Honeywell press release (SEC)"
+    },
+    {
+      "date": "Feb 17, 2026",
+      "title": "Files FY2025 Form 10-K with additional PSS/WWS impairments",
+      "url": "https://investor.honeywell.com/news-releases/news-release-details/honeywell-files-annual-report-form-10-k-fiscal-year-2025",
+      "desc": "Incremental impairments revised reported continuing-ops EPS to ~$6.94; adjusted results and 2026 guidance unchanged.",
+      "source": "Honeywell IR"
+    },
+    {
+      "date": "Jan 29, 2026",
+      "title": "Q4 & FY2025 results beat guidance; Aerospace spin accelerated",
+      "url": "https://investor.honeywell.com/news-releases/news-release-details/honeywell-reports-fourth-quarter-2025-results-adjusted-sales-and",
+      "desc": "Adjusted EPS above expectations, orders up 23%, record backlog over $37B; spin pulled forward to Q3 2026; leadership named.",
+      "source": "Honeywell IR"
+    },
+    {
+      "date": "Oct 30, 2025",
+      "title": "Solstice Advanced Materials completes spin-off (SOLS)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002064953/000162828025047305/exhibit991-closing8xk.htm",
+      "desc": "Honeywell distributed one Solstice share for every four Honeywell shares; Solstice now trades independently on Nasdaq.",
+      "source": "Solstice 8-K"
+    },
+    {
+      "date": "Feb 6, 2025",
+      "title": "Board approves separation into three independent companies",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000773840/000077384025000005/exhibit991-q42024earningsr.htm",
+      "desc": "Concluding a portfolio review, Honeywell set the plan to separate Automation and Aerospace.",
+      "source": "Honeywell 8-K"
+    }
+  ]
+}
